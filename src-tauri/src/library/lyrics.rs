@@ -80,12 +80,7 @@ pub fn online(base: &str, t: &Track) -> Result<Option<String>, String> {
 }
 
 fn lookup(base: &str, t: &Track, artist: &str) -> Result<Option<String>, String> {
-    let agent: ureq::Agent = ureq::Agent::config_builder()
-        .timeout_global(Some(std::time::Duration::from_secs(12)))
-        .http_status_as_error(false)
-        .user_agent(crate::USER_AGENT)
-        .build()
-        .into();
+    let agent = crate::http(std::time::Duration::from_secs(12));
     let mut res = agent
         .get(format!("{base}/api/get"))
         .query("track_name", &t.title)

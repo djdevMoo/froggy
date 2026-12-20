@@ -19,6 +19,19 @@ use tauri::{Emitter, Manager};
 const IDENTIFIER: &str = "io.github.djdevmoo.froggy";
 pub const USER_AGENT: &str = concat!("Froggy/", env!("CARGO_PKG_VERSION"));
 
+/// HTTP client for the online features. Error statuses are returned, not raised.
+pub fn http(timeout: Duration) -> ureq::Agent {
+    use ureq::tls::{RootCerts, TlsConfig, TlsProvider};
+    let tls = TlsConfig::builder().provider(TlsProvider::NativeTls).root_certs(RootCerts::PlatformVerifier).build();
+    ureq::Agent::config_builder()
+        .tls_config(tls)
+        .timeout_global(Some(timeout))
+        .http_status_as_error(false)
+        .user_agent(USER_AGENT)
+        .build()
+        .into()
+}
+
 pub struct AppState {
     pub db: Mutex<Connection>,
     pub db_path: PathBuf,

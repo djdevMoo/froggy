@@ -28,7 +28,8 @@ libloading = "0.9"
 thiserror = "2"
 parking_lot = "0.12"
 blake3 = "1"
-ureq = "3"
+# Windows' own TLS, so no crypto library has to be bundled
+ureq = { version = "3", default-features = false, features = ["native-tls", "gzip"] }
 md-5 = "0.10"
 log = "0.4"
 

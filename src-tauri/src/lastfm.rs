@@ -86,12 +86,7 @@ fn call(base: &str, acc: &Account, method: &str, extra: Vec<(&str, String)>) -> 
     let sig = sign(&params, &acc.secret);
     params.push(("api_sig", sig));
     params.push(("format", "json".into()));
-    let agent: ureq::Agent = ureq::Agent::config_builder()
-        .timeout_global(Some(Duration::from_secs(15)))
-        .http_status_as_error(false)
-        .user_agent(crate::USER_AGENT)
-        .build()
-        .into();
+    let agent = crate::http(Duration::from_secs(15));
     let mut res = agent
         .post(base)
         .send_form(params.iter().map(|(k, v)| (*k, v.as_str())))
