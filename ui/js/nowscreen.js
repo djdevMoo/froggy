@@ -116,7 +116,7 @@ async function paintTrack() {
   if (t.coverPath) setCover(ui.art, t.coverPath, t.album);
   else {
     ui.art.classList.remove('cover-ph');
-    ui.art.replaceChildren(h('img', { src: 'img/froggy.svg', alt: '' }));
+    ui.art.replaceChildren(h('img', { src: 'img/froggy.svg', alt: '', draggable: 'false' }));
   }
   ui.art.getAnimations().forEach((a) => a.cancel());
   ui.art.animate([{ opacity: 0.2, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });

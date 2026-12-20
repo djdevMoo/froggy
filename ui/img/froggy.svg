@@ -10,6 +10,7 @@
     </linearGradient>
   </defs>
   <rect width="1024" height="1024" rx="230" fill="url(#pond)"/>
+  <g class="f-all">
   <!-- headphone band, behind the eyes -->
   <path d="M176 590C150 60 874 60 848 590" fill="none" stroke="#f4f1e4" stroke-width="54" stroke-linecap="round"/>
   <!-- head -->
@@ -17,21 +18,24 @@
   <circle cx="678" cy="386" r="136" fill="#9be36f"/>
   <ellipse cx="512" cy="610" rx="338" ry="258" fill="url(#skin)"/>
   <!-- eyes -->
-  <circle cx="346" cy="384" r="90" fill="#fff"/>
-  <circle cx="678" cy="384" r="90" fill="#fff"/>
-  <circle cx="360" cy="394" r="58" fill="#14261c"/>
-  <circle cx="664" cy="394" r="58" fill="#14261c"/>
-  <circle cx="380" cy="370" r="20" fill="#fff"/>
-  <circle cx="684" cy="370" r="20" fill="#fff"/>
+  <g class="f-eye">
+    <circle cx="346" cy="384" r="90" fill="#fff"/>
+    <g class="f-look"><circle cx="360" cy="394" r="58" fill="#14261c"/><circle cx="380" cy="370" r="20" fill="#fff"/></g>
+  </g>
+  <g class="f-eye">
+    <circle cx="678" cy="384" r="90" fill="#fff"/>
+    <g class="f-look"><circle cx="664" cy="394" r="58" fill="#14261c"/><circle cx="684" cy="370" r="20" fill="#fff"/></g>
+  </g>
   <!-- face -->
   <circle cx="478" cy="548" r="11" fill="#2f6b33"/>
   <circle cx="546" cy="548" r="11" fill="#2f6b33"/>
-  <path d="M352 640C420 752 604 752 672 640" fill="none" stroke="#22552b" stroke-width="30" stroke-linecap="round"/>
-  <ellipse cx="290" cy="648" rx="46" ry="30" fill="#ff8ea6" opacity=".8"/>
-  <ellipse cx="734" cy="648" rx="46" ry="30" fill="#ff8ea6" opacity=".8"/>
+  <path class="f-mouth" d="M352 640C420 752 604 752 672 640" fill="none" stroke="#22552b" stroke-width="30" stroke-linecap="round"/>
+  <ellipse class="f-cheek" cx="290" cy="648" rx="46" ry="30" fill="#ff8ea6" opacity=".8"/>
+  <ellipse class="f-cheek" cx="734" cy="648" rx="46" ry="30" fill="#ff8ea6" opacity=".8"/>
   <!-- ear cups -->
   <rect x="112" y="520" width="112" height="216" rx="54" fill="#f4f1e4"/>
   <rect x="800" y="520" width="112" height="216" rx="54" fill="#f4f1e4"/>
   <rect x="186" y="548" width="46" height="160" rx="23" fill="#e0a43a"/>
   <rect x="792" y="548" width="46" height="160" rx="23" fill="#e0a43a"/>
+  </g>
 </svg>

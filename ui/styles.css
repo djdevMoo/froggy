@@ -41,7 +41,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 /* ---------- sidebar ---------- */
 .sidebar { grid-area: side; display: flex; flex-direction: column; gap: 24px; padding: 22px 14px; border-right: 1px solid var(--line); background: var(--bg); overflow-y: auto; }
 .brand { display: flex; min-height: 34px; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; padding: 0 2px 0 6px; }
-.brand img { border-radius: 8px; }
+.brand img { border-radius: 8px; transform-origin: 50% 100%; }
 .rescan { margin-left: auto; }
 .rescan.busy { color: var(--accent-text); cursor: default; }
 .rescan.busy svg { animation: spin 1s linear infinite; }
@@ -313,3 +313,9 @@ body:has(.now:not([hidden])) .toast { bottom: auto; top: 18px; }
 .folder-list { list-style: none; margin: 0; padding: 0; width: 100%; }
 .folder-list li { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; background: var(--bg-2); margin-bottom: 6px; }
 .folder-list span { flex: 1; overflow-wrap: anywhere; user-select: text; }
+
+/* ---------- end of Settings ---------- */
+.colophon { border-top: 1px solid var(--line); padding: 18px 0 8px; color: var(--text-3); font-size: 12.5px; }
+.colophon-line { display: flex; align-items: center; gap: 4px; }
+.leaf { width: 26px; height: 26px; display: grid; place-items: center; cursor: default; }
+.leaf svg { width: 12px; height: 12px; transform: scaleY(.7); }

@@ -29,6 +29,7 @@
 - **See the quality.** Format, bit depth, sample rate and bitrate of every song.
 - **Make it yours.** Eight themes, your own colours, cover size and corner style.
 - **The rest of the pond.** Search, shuffle, repeat, media keys, 10-band equaliser, ReplayGain and Last.fm scrobbling.
+- **Secrets.** A few things live in the pond. Poke around.
 
 No account, no ads, no tracking. Froggy only goes online for lyrics or Last.fm, and only if you turn them on.
 
@@ -92,5 +93,7 @@ Run the tests with `cargo test` in `src-tauri`. Tests of the real audio engine n
 ## License
 
 Froggy is free software under the [GPL-3.0](LICENSE).
+
+Frog recording: Pacific tree frog by hannawacker on [iNaturalist](https://www.inaturalist.org/observations/264773868), public domain (CC0), with background noise removed.
 
 The installer includes `libmpv-2.dll`, an unmodified GPL build of mpv with FFmpeg and Rubber Band from [shinchiro/mpv-winbuild-cmake](https://github.com/shinchiro/mpv-winbuild-cmake). The exact build is recorded in [`src-tauri/libmpv/VERSION.txt`](src-tauri/libmpv/VERSION.txt); the sources are at [mpv-player/mpv](https://github.com/mpv-player/mpv), [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) and [breakfastquay/rubberband](https://github.com/breakfastquay/rubberband).

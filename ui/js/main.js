@@ -12,6 +12,7 @@ import { initQueue, applyQueueInfo } from './queue.js';
 import { initEffects } from './effects.js';
 import { initLyrics } from './lyrics.js';
 import { initLibrary } from './library.js';
+import { initSecrets } from './secrets/hooks.js';
 
 register('albums', albumsView);
 register('album', albumView);
@@ -65,6 +66,7 @@ async function init() {
   initLyrics();
   initSearch();
   initNowScreen();
+  initSecrets();
 
   for (const b of document.querySelectorAll('.nav-item')) {
     b.onclick = () => navigate({ name: b.dataset.view });

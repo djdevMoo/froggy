@@ -126,6 +126,11 @@ export async function settingsView() {
   gain.value = s.replaygain;
   gain.onchange = attempt(() => api.setReplaygain(gain.value));
   const keys = [['Space', 'Play or pause'], ['← →', 'Back or forward 5 seconds'], ['↑ ↓ Enter', 'Choose and play a track'], ['N', 'Open or close now playing'], ['F11', 'Full screen, in now playing'], ['Ctrl+F', 'Search']];
+  const version = await window.__TAURI__.app.getVersion();
+  const leaf = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12 19.500 5.500A10 10 0 1 0 22 12Z" fill="currentColor"/></svg>';
+  const foot = h('footer', { class: 'colophon' },
+    h('div', { class: 'colophon-line' }, `Froggy ${version}`,
+      h('button', { class: 'leaf', tabindex: -1, html: leaf })));
   return h('div', { class: 'settings' },
     h('div', { class: 'view-head' }, h('h1', {}, 'Settings')),
     card('Music folders', null, folders(lib)),
@@ -137,5 +142,6 @@ export async function settingsView() {
       h('button', { class: 'text-btn', onclick: attempt(api.openLyricsFolder) }, 'Open lyrics folder')),
     card('Last.fm', 'Keeps a history of what you play. Create a free API account at last.fm/api/account/create and paste its key and secret here. They are stored only on this computer.', lastfm(s.lastfm)),
     card('Keyboard', null, h('dl', { class: 'keys' }, keys.flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)]))),
+    foot,
   );
 }

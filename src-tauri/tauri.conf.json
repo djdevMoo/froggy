@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Froggy",
-  "version": "1.1.0",
+  "version": "1.2.5",
   "identifier": "io.github.djdevmoo.froggy",
   "build": {
     "frontendDist": "../ui"

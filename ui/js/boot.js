@@ -12,6 +12,8 @@
     { id: 'moonlight', name: 'Moonlight', bg: '#101112', accent: '#e4e6e8' },
     { id: 'lilypad', name: 'Lily pad', bg: '#f2f6ec', accent: '#3d8b37' },
   ];
+  const HIDDEN = [{ id: 'golden', name: 'Golden Frog', bg: '#15110a', accent: '#f2c14e' }];
+  for (const t of HIDDEN) if (localStorage.getItem(`froggy.theme.${t.id}`)) THEMES.push(t);
   const DEFAULTS = { theme: 'froggy', accent: null, bg: null, covers: 'medium', corners: 'soft', albumColours: false };
   const COVERS = { small: '132px', medium: '168px', large: '224px' };
   const CORNERS = { sharp: '2px', soft: '10px', round: '20px' };
@@ -83,6 +85,13 @@
       look = { ...look, ...patch };
       try { localStorage.setItem(KEY, JSON.stringify(look)); } catch { /* keeps working, just not saved */ }
       apply();
+    },
+    /** Adds a theme that has to be found first. */
+    unlock(id) {
+      const t = HIDDEN.find((x) => x.id === id);
+      if (!t || THEMES.includes(t)) return;
+      localStorage.setItem(`froggy.theme.${id}`, '1');
+      THEMES.push(t);
     },
     reset() { this.set({ ...DEFAULTS }); },
     setAlbumAccent(accent) { albumAccent = accent; if (look.albumColours) apply(); },

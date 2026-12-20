@@ -1,4 +1,5 @@
 import { api, h } from '../api.js';
+import { frogTalk } from '../secrets/hooks.js';
 import { albumTile } from './albums.js';
 import { artistTile } from './artists.js';
 import { trackList } from './tracklist.js';
@@ -6,7 +7,7 @@ import { trackList } from './tracklist.js';
 export async function searchView({ q }) {
   const r = await api.search(q);
   if (!r.artists.length && !r.albums.length && !r.tracks.length) {
-    return h('div', { class: 'empty' }, h('h2', {}, 'Nothing found'), h('p', {}, `No song, artist or album matches “${q}”.`));
+    return (await frogTalk(q)) || h('div', { class: 'empty' }, h('h2', {}, 'Nothing found'), h('p', {}, `No song, artist or album matches “${q}”.`));
   }
   const list = r.tracks.length ? trackList(r.tracks) : null;
   const section = (title, body) => [h('h2', { class: 'section' }, title), body];
