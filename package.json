@@ -1,0 +1,14 @@
+{
+  "name": "froggy",
+  "private": true,
+  "version": "1.1.0",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "fetch-libmpv": "powershell -ExecutionPolicy Bypass -File scripts/fetch-libmpv.ps1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  }
+}

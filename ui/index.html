@@ -1,0 +1,85 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Froggy</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/boot.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="img/froggy.svg" alt="" width="30" height="30">
+        <span>Froggy</span>
+        <button id="rescan" class="icon-btn small rescan" title="Look for new music" aria-label="Look for new music" hidden></button>
+      </div>
+      <input id="search" class="search" type="search" placeholder="Search" title="Search (Ctrl+F)" aria-label="Search" spellcheck="false" autocomplete="off">
+      <nav class="nav">
+        <button data-view="albums" class="nav-item active">Albums</button>
+        <button data-view="artists" class="nav-item">Artists</button>
+        <button data-view="tracks" class="nav-item">Tracks</button>
+        <button data-view="settings" class="nav-item">Settings</button>
+      </nav>
+      <div class="side-foot">
+        <div id="scan-status" class="scan-status" hidden>
+          <div class="scan-label"></div>
+          <div class="scan-bar"><div class="scan-fill"></div></div>
+        </div>
+        <div id="lib-stats" class="lib-stats"></div>
+      </div>
+    </aside>
+
+    <main id="view" class="view" tabindex="-1"></main>
+
+    <aside id="queue" class="queue" hidden>
+      <div class="queue-head">
+        <h2>Queue</h2>
+        <button id="queue-clear" class="text-btn">Clear</button>
+      </div>
+      <ol id="queue-list" class="queue-list"></ol>
+    </aside>
+
+    <aside id="lyrics" class="queue" hidden>
+      <div class="queue-head"><h2>Lyrics</h2><span id="lyrics-source" class="text-note"></span></div>
+      <div id="lyrics-body" class="lyrics-body"></div>
+    </aside>
+
+    <footer class="nowbar">
+      <button id="np-open" class="np-left" title="Open now playing (N)" disabled>
+        <div class="np-art"><div id="np-cover" class="np-cover cover-ph"></div></div>
+        <div class="np-meta">
+          <div id="np-title" class="np-title">Nothing playing</div>
+          <div id="np-artist" class="np-artist"></div>
+          <div id="np-quality" class="np-quality"></div>
+        </div>
+      </button>
+      <div class="np-center">
+        <div class="transport">
+          <button id="btn-shuffle" class="icon-btn small" title="Shuffle"></button>
+          <button id="btn-prev" class="icon-btn" title="Previous"></button>
+          <button id="btn-play" class="icon-btn play" title="Play (Space)"></button>
+          <button id="btn-next" class="icon-btn" title="Next"></button>
+          <button id="btn-repeat" class="icon-btn small" title="Repeat: off"></button>
+        </div>
+        <div class="seek-row">
+          <span id="t-pos" class="time">0:00</span>
+          <input id="seek" class="range seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Position">
+          <span id="t-dur" class="time">0:00</span>
+        </div>
+      </div>
+      <div class="np-right">
+        <button id="btn-effects" class="icon-btn small" title="Speed, pitch and reverb"></button>
+        <button id="btn-lyrics" class="icon-btn small" title="Lyrics"></button>
+        <button id="btn-mute" class="icon-btn small" title="Volume"></button>
+        <input id="volume" class="range volume" type="range" min="0" max="100" value="80" step="1" aria-label="Volume">
+        <button id="btn-queue" class="icon-btn small" title="Queue"></button>
+      </div>
+    </footer>
+  </div>
+  <section id="effects" class="effects" aria-label="Sound effects" hidden></section>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

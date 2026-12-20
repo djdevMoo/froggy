@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Froggy",
+  "version": "1.1.0",
+  "identifier": "io.github.djdevmoo.froggy",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "Froggy",
+        "width": 1200,
+        "height": 780,
+        "minWidth": 760,
+        "minHeight": 520,
+        "theme": "Dark",
+        "dragDropEnabled": false,
+        "backgroundColor": "#0d1410"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' asset: http://asset.localhost data:; style-src 'self' 'unsafe-inline'; script-src 'self'",
+      "assetProtocol": {
+        "enable": true,
+        "scope": ["$APPCACHE/covers/**"]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "publisher": "djdevMoo",
+    "copyright": "GPL-3.0-or-later",
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "libmpv/libmpv-2.dll": "libmpv-2.dll"
+    }
+  }
+}

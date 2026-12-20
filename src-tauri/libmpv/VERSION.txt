@@ -1,0 +1,2 @@
+﻿mpv-dev-x86_64-20261210-git-afd386480c.7z
+https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261210/mpv-dev-x86_64-20261210-git-afd386480c.7z
